@@ -46,6 +46,19 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(a -> a
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/static/**",
+                                "/*.js",
+                                "/*.css",
+                                "/*.ico",
+                                "/*.png",
+                                "/*.svg",
+                                "/*.json"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.GET, IMMOCALCHUB).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/immo-calc-hub/no-login").permitAll()
                         .requestMatchers(HttpMethod.POST, IMMOCALCHUB).hasRole(USER)
@@ -57,8 +70,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/users/me/my-real-estates/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/mbox/**").permitAll()
                         .requestMatchers("/api/users/**").authenticated()
-                        //.requestMatchers("/api/high-score").permitAll()
-                        //.anyRequest().permitAll()
+
+                        .anyRequest().permitAll()
                 )
                 .logout(l -> l.logoutUrl("/api/users/logout")
                         .logoutSuccessHandler((request, response, authentication) -> response.setStatus(200)))
